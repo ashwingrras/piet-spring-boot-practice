@@ -1,0 +1,22 @@
+package com.example.piet_spring_boot_practice.service;
+
+
+import com.example.piet_spring_boot_practice.model.Employee;
+import org.springframework.cache.annotation.CacheConfig;
+
+import java.util.List;
+
+@CacheConfig(cacheNames={"employee"})
+public interface EmployeeService {
+
+    List<Employee> fetchEmployeeList();
+
+    Employee getEmployeeById(Long id);
+
+
+    public String deleteEmpById(Long id);
+
+    public Employee createEmployee(Employee employee);
+
+    public Employee updateEmployee(Employee employee, Long id);
+}
